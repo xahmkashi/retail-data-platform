@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: staging
+    description: Raw copies of the shop source tables, loaded by src/main.py (or Airbyte).
+    schema: staging
+    tables:
+      - name: categories
+      - name: customers
+      - name: addresses
+      - name: products
+      - name: orders
+        loaded_at_field: _loaded_at
+        freshness:
+          warn_after: {count: 36, period: hour}
+      - name: order_items
+      - name: payments

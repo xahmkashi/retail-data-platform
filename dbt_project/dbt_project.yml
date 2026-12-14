@@ -1,0 +1,22 @@
+name: retail
+version: "1.0.0"
+config-version: 2
+profile: retail
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  retail:
+    staging:
+      +materialized: view
+      +schema: analytics_stg
+    marts:
+      +materialized: table
+      +schema: analytics
+
+seeds:
+  retail:
+    +schema: analytics

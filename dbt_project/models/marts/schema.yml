@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: dim_customer
+    description: One row per customer. Surrogate key = md5(customer_id).
+    columns:
+      - name: customer_key
+        tests: [not_null, unique]
+  - name: dim_product
+    columns:
+      - name: product_key
+        tests: [not_null, unique]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [not_null, unique]
+  - name: fact_order_items
+    description: "Grain: one row per order line item."
+    columns:
+      - name: order_item_id
+        tests: [not_null, unique]
+      - name: customer_key
+        tests:
+          - relationships: {to: ref('dim_customer'), field: customer_key}
+      - name: product_key
+        tests:
+          - relationships: {to: ref('dim_product'), field: product_key}
+      - name: date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+  - name: fact_payments
+    description: "Grain: one row per payment attempt."
+    columns:
+      - name: payment_id
+        tests: [not_null, unique]
+      - name: customer_key
+        tests:
+          - relationships: {to: ref('dim_customer'), field: customer_key}
