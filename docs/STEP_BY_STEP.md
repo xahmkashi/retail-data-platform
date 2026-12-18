@@ -9,13 +9,13 @@ Aim for 15+ commits in total. Try to type/understand each file rather than just 
 3. Create the warehouse DB: `createdb retail_dw`.
 4. Test the source: run `select count(*) from shop.customers;` from Python (`src/db.py` `check_connection` does a `select 1`).
 5. Run every query in `sql/profile_source.sql` on the source. Write down what is wrong (nulls, duplicates, odd text).
-   Check column names against the source ERD; if they differ, edit `sql/warehouse_ddl.sql` and the `stg_*` models.
+   Run `python dev_tools/check_source.py` to see every real table, column and type.
    Commit: "Explore source data".
 
 ## Day 2 - Design the model
 6. Decide the grain (one row per order line item). Write it in `docs/warehouse_erd.md`.
 7. Pick the star: `fact_order_items`, `dim_customer`, `dim_product`, `dim_date` (+ `fact_payments`). Draw the Mermaid ERD.
-8. Read `sql/warehouse_ddl.sql`: staging tables mirror the source; `etl.*` tables hold the watermark and run log.
+8. Read `sql/warehouse_ddl.sql` (schemas + `etl.*` run log/watermark). Staging tables are generated from the source's columns by `--init`; the result is saved in `sql/staging_tables_generated.sql`.
 
 ## Day 3 - Full load
 9. `python src/main.py --init` creates schemas and tables.

@@ -17,14 +17,15 @@ def main(new_orders: int = 20, status_changes: int = 15):
         iid = c.execute(text("select max(order_item_id) from shop.order_items")).scalar()
         pay = c.execute(text("select max(payment_id) from shop.payments")).scalar()
         for _ in range(new_orders):
-            oid, pay = oid + 1, pay + 1
-            c.execute(text("insert into shop.orders values (:o,:c,'pending',100,:n,:n,:n)"),
-                      dict(o=oid, c=random.randint(1, 300), n=now))
-            iid += 1
+            oid, pay, iid = oid + 1, pay + 1, iid + 1
+            cust = random.randint(1, 300)
+            addr = c.execute(text("select address_id from shop.addresses where customer_id=:c limit 1"), dict(c=cust)).scalar()
+            c.execute(text("insert into shop.orders values (:o,:c,:a,:n,'pending',100,:n,:n)"),
+                      dict(o=oid, c=cust, a=addr, n=now))
             c.execute(text("insert into shop.order_items values (:i,:o,:p,2,50,0,:n,:n)"),
                       dict(i=iid, o=oid, p=random.randint(1, 60), n=now))
-            c.execute(text("insert into shop.payments values (:p,:o,'credit_card','success',100,:n,:n,:n)"),
-                      dict(p=pay, o=oid, n=now))
+            c.execute(text("insert into shop.payments values (:p,:o,'credit_card','success',100,:ref,:n,:n,:n)"),
+                      dict(p=pay, o=oid, ref=f"TX{pay:07d}", n=now))
         c.execute(text("""update shop.orders set status='delivered', updated_at=:n
                           where order_id in (select order_id from shop.orders where status ilike 'shipped%'
                           order by random() limit :k)"""), dict(n=now, k=status_changes))

@@ -37,6 +37,7 @@ SOURCE_SCHEMA = "shop"
 STAGING_SCHEMA = "staging"
 LOG_DIR = ROOT / "logs"
 DDL_FILE = ROOT / "sql" / "warehouse_ddl.sql"
+STAGING_DDL_COPY = ROOT / "sql" / "staging_tables_generated.sql"
 
 # table -> (primary key, load type). Full = small lookup tables. Incremental = use updated_at.
 TABLES = {

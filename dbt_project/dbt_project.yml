@@ -20,3 +20,7 @@ models:
 seeds:
   retail:
     +schema: analytics
+
+vars:
+  # Order statuses that count as revenue. CHECK the real values: select status, count(*) from shop.orders group by 1;
+  revenue_statuses: ['paid', 'shipped', 'delivered']

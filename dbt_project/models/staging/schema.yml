@@ -4,6 +4,13 @@ models:
     columns:
       - name: customer_id
         tests: [not_null, unique]
+  - name: stg_addresses
+    columns:
+      - name: address_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - relationships: {to: ref('stg_customers'), field: customer_id}
   - name: stg_products
     columns:
       - name: product_id

@@ -14,18 +14,21 @@ erDiagram
         text first_name
         text last_name
         text email
-        text city
-        text state
+        text city "from default address"
+        text state "from default address"
         text region "from state_region seed"
+        bool is_active
         bool is_duplicate_email
     }
     dim_product {
         text product_key PK "md5(product_id)"
         int product_id "business key"
+        text sku
         text product_name
         text category_name
         numeric list_price
         numeric unit_cost
+        bool is_active
         bool has_valid_pricing
     }
     dim_date {
@@ -47,7 +50,7 @@ erDiagram
         bool is_revenue_order
         int quantity
         numeric unit_price
-        numeric discount
+        numeric discount_pct
         numeric line_revenue
         numeric line_cost
         timestamp source_updated_at
@@ -78,5 +81,6 @@ Other choices:
   re-running dbt never changes a key.
 - Dimensions are **SCD Type 1** (latest value overwrites). Customer city and product price do change over time;
   keeping history (SCD Type 2) is a stretch goal I have not implemented.
+- The source `customers` table has no location, so `dim_customer` takes city/state from the customer's default address.
 - A separate `fact_payments` exists because payments have a different grain from line items; mixing them would
   double-count amounts.

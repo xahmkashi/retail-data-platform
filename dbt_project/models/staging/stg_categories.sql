@@ -1,2 +1,2 @@
-select category_id, initcap(trim(name)) as category_name, updated_at
+select category_id, initcap(trim(category_name)) as category_name, description, updated_at
 from {{ source('staging', 'categories') }}

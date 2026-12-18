@@ -47,7 +47,7 @@ You need a running local Postgres with an empty database named in `WAREHOUSE_DB_
 
 ## How to run
 ```bash
-python src/main.py                    # extract + load (creates schemas/tables on first run)
+python src/main.py                    # extract + load (first run creates staging tables from the source's columns)
 python src/main.py --full-refresh     # ignore watermarks and reload everything
 python src/main.py --tables orders    # one table only
 
@@ -63,14 +63,14 @@ pytest                                # unit tests (from the project root)
 ```
 
 ## Developing without the real source (optional)
-`dev_tools/seed_mock_source.py` builds a messy fake `shop` schema in a LOCAL database and
+`dev_tools/check_source.py` prints the real source tables, columns and types. `dev_tools/seed_mock_source.py` builds a messy fake `shop` schema in a LOCAL database and
 `dev_tools/simulate_new_data.py` adds new/changed orders, so you can test incremental loads.
 Never point these at the real source (the seeder drops the schema).
 
 ## Layout
 ```
 src/        config, db (retry), extract, load, logger, main
-sql/        warehouse_ddl.sql, profile_source.sql, analysis_queries.sql
+sql/        warehouse_ddl.sql, staging_tables_generated.sql, profile_source.sql, analysis_queries.sql
 dbt_project/ sources, stg_* (views), marts (dims + facts), seed, tests
 docs/       ERD, data quality report, failure & recovery
 ```
