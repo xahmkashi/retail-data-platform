@@ -6,7 +6,7 @@ select
     cast(to_char(pay.paid_at, 'YYYYMMDD') as int)  as date_key,
     pay.method                                     as payment_method,
     pay.status                                     as payment_status,
-    (pay.status = 'success')                       as is_successful,
+    (pay.status = 'successful')                       as is_successful,
     pay.amount
 from {{ ref('stg_payments') }} pay
 join {{ ref('stg_orders') }} o on o.order_id = pay.order_id

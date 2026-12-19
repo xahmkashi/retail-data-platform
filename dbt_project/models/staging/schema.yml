@@ -28,12 +28,12 @@ models:
       - name: status
         tests:
           - accepted_values:
-              values: ['pending', 'paid', 'shipped', 'delivered', 'cancelled', 'refunded']
+              values: ['pending', 'processing', 'shipped', 'completed', 'cancelled', 'refunded']
   - name: stg_payments
     columns:
       - name: method
         tests:
-          - accepted_values: {values: ['credit_card', 'paypal', 'bank_transfer']}
+          - accepted_values: {values: ['card', 'bank_transfer', 'ussd', 'pay_on_delivery', 'wallet']}
       - name: status
         tests:
-          - accepted_values: {values: ['success', 'failed', 'pending']}
+          - accepted_values: {values: ['successful', 'failed', 'pending', 'refunded']}

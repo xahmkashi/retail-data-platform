@@ -23,4 +23,4 @@ seeds:
 
 vars:
   # Order statuses that count as revenue. CHECK the real values: select status, count(*) from shop.orders group by 1;
-  revenue_statuses: ['paid', 'shipped', 'delivered']
+    revenue_statuses: ['completed', 'shipped']
