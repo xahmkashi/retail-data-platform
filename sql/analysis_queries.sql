@@ -1,6 +1,5 @@
 -- Run against the warehouse:  psql -d retail_dw -f sql/analysis_queries.sql
--- "Revenue" = lines from orders with status paid / shipped / delivered (fact_order_items.is_revenue_order).
--- INTERPRETATION lines below: rewrite them from YOUR results on the real data.
+-- "Revenue" = lines from orders with status completed / shipped (fact_order_items.is_revenue_order; set in dbt var revenue_statuses).
 
 -- Q1. Monthly revenue and change vs previous month (CTE + LAG)
 with monthly as (
@@ -16,7 +15,8 @@ select year_month, revenue,
              / nullif(lag(revenue) over (order by year_month), 0), 1) as pct_change
 from monthly
 order by year_month;
--- Interpretation: <what does the trend show? any month with a big jump or drop?>
+-- Interpretation: Revenue grew from about 2.9M in February to a peak of 8.3M in October, then fell
+-- 30.9% in November because of fewer completed/shipped orders and a lower value per order.
 
 -- Q2. Top 5 products by revenue within each category (window ranking)
 with product_rev as (
@@ -33,7 +33,9 @@ ranked as (
 select category_name, rnk, product_name, revenue
 from ranked where rnk <= 5
 order by category_name, rnk;
--- Interpretation: <are a few products driving most revenue in each category?>
+-- Interpretation: Revenue is concentrated in a few products per category; 
+-- Smart Watch alone drives about 39% of the top-five Electronics revenue.
+
 
 -- Q3. Customer lifetime value and tier (NTILE: top third Gold, middle Silver, bottom Bronze)
 with ltv as (
@@ -48,7 +50,8 @@ select customer_id, lifetime_value,
             when 1 then 'Gold' when 2 then 'Silver' else 'Bronze' end as tier
 from ltv
 order by lifetime_value desc;
--- Interpretation: <how much of total revenue comes from Gold customers?>
+-- Interpretation: Gold customers (the top third, 102 customers) generate 58.1% of revenue, Silver customers 29.5% and Bronze about 12.4%, 
+-- so revenue depends heavily on a minority of high-spending customers
 
 -- Q4. Payment success rate by payment method
 select payment_method,
@@ -58,7 +61,9 @@ select payment_method,
 from analytics.fact_payments
 group by payment_method
 order by success_rate_pct desc;
--- Interpretation: <which method fails most?>
+-- Interpretation: Success rates are similar across methods (75.3% for card to 79.6% for pay on delivery); 
+-- card is lowest, though the gap is small and pending and refunded payments count as unsuccessful.
+
 
 -- Q5. New vs returning customers per month
 -- "New" = the month of a customer's first revenue order; "returning" = ordered in an earlier month too.
@@ -78,4 +83,5 @@ from orders_by_month o
 join first_month fm using (customer_key)
 group by o.year_month
 order by o.year_month;
--- Interpretation: <is growth driven by new or returning customers?>
+-- Interpretation: Growth now comes mainly from repeat buyers: 
+-- returning customers overtook new ones in May and reached 83 in October, while new customers fell from 48 to 15 a month.
