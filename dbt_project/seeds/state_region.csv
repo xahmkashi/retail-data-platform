@@ -1,52 +1,38 @@
 state,region
-AL,South
-AK,West
-AZ,West
-AR,South
-CA,West
-CO,West
-CT,Northeast
-DE,South
-DC,South
-FL,South
-GA,South
-HI,West
-ID,West
-IL,Midwest
-IN,Midwest
-IA,Midwest
-KS,Midwest
-KY,South
-LA,South
-ME,Northeast
-MD,South
-MA,Northeast
-MI,Midwest
-MN,Midwest
-MS,South
-MO,Midwest
-MT,West
-NE,Midwest
-NV,West
-NH,Northeast
-NJ,Northeast
-NM,West
-NY,Northeast
-NC,South
-ND,Midwest
-OH,Midwest
-OK,South
-OR,West
-PA,Northeast
-RI,Northeast
-SC,South
-SD,Midwest
-TN,South
-TX,South
-UT,West
-VT,Northeast
-VA,South
-WA,West
-WV,South
-WI,Midwest
-WY,West
+BENUE,North Central
+KOGI,North Central
+KWARA,North Central
+NASARAWA,North Central
+NIGER,North Central
+PLATEAU,North Central
+FCT,North Central
+ADAMAWA,North East
+BAUCHI,North East
+BORNO,North East
+GOMBE,North East
+TARABA,North East
+YOBE,North East
+JIGAWA,North West
+KADUNA,North West
+KANO,North West
+KATSINA,North West
+KEBBI,North West
+SOKOTO,North West
+ZAMFARA,North West
+ABIA,South East
+ANAMBRA,South East
+EBONYI,South East
+ENUGU,South East
+IMO,South East
+AKWA IBOM,South South
+BAYELSA,South South
+CROSS RIVER,South South
+DELTA,South South
+EDO,South South
+RIVERS,South South
+EKITI,South West
+LAGOS,South West
+OGUN,South West
+ONDO,South West
+OSUN,South West
+OYO,South West

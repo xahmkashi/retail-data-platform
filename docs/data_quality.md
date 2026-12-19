@@ -10,11 +10,12 @@ Counts come from `dev_tools/profile_counts.py` and `sql/profile_source.sql` run 
 | 2 | customers | Missing email / missing phone | 15 / 12 | Blanks and nulls both become NULL (`nullif(trim(...), '')`); rows kept |
 | 3 | orders | Inconsistent status text (case/spaces) | 137 of 1,500 | `lower(trim(status))` in `stg_orders` |
 | 4 | orders | Same status under two spellings: `complete` vs `completed` | 68 rows use `complete` | Merged into `completed` in `stg_orders` |
-| 5 | addresses | State text not in standard form | 408 of 465 | `upper(trim(state))` in `stg_addresses` |
+| 5 | addresses | State text differs from the upper-case form used for joins (title case, e.g. "Oyo") | 408 of 465 | `upper(trim(state))` in `stg_addresses`; only a capitalisation difference, no wrong values |
 | 6 | order_items | Quantity of zero or less | 5 | Excluded from `fact_order_items` (flag `is_valid_quantity`); they remain in staging |
 | 7 | orders | `total_amount` differs from the sum of its lines by more than 1 | 9 | Revenue is calculated from the line items, never from `orders.total_amount`. Cause not investigated (fees or rounding are possible) |
 | 8 | payments / orders | Real category values differed from my first assumptions | method: card, bank_transfer, ussd, pay_on_delivery, wallet; payment status: successful (1,222), failed (217), pending (85), refunded (59) | Updated the `accepted_values` tests and the `is_successful` rule |
 | 9 | all | January and December 2026 are partial months | December has only 6 orders | Excluded from trend interpretation (see Q1 in `sql/analysis_queries.sql`) |
+| 10 | dim_customer | Region lookup seed assumed US state codes, but the data uses Nigerian states | all 310 customers had region `Unknown` | Replaced `seeds/state_region.csv` with Nigeria's 36 states and FCT mapped to the 6 geopolitical zones; region now populated |
 
 ## Decisions
 - **Revenue** counts orders with status `completed` or `shipped` (`revenue_statuses` in `dbt_project/dbt_project.yml`). `pending`, `processing`, `cancelled` and `refunded` are excluded. I left `processing` out because it is unclear whether payment has been taken.
