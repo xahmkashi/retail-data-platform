@@ -24,6 +24,7 @@ I chose Python because it gives full control over watermarks, retries and loggin
 - See [docs/failure_and_recovery.md](docs/failure_and_recovery.md).
 
 ## Warehouse model
+![dbt lineage graph](docs/lineage_graph.png)
 Grain: `fact_order_items` = one row per order line item; `fact_payments` = one row per payment attempt.
 Full notes and the design decision are in [docs/warehouse_erd.md](docs/warehouse_erd.md). Star schema:
 
